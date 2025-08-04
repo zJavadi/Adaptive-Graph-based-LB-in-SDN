@@ -1,0 +1,13 @@
+INET_PROJ = ../inet   # Adjust path as needed
+INCLUDE_PATH += -I$(INET_PROJ)/src
+# Add Boost/vcpkg paths WITHOUT overriding existing INET paths
+# Boost headers
+INCLUDE_PATH += -I"C:/dev/vcpkg/installed/x64-windows/include"
+# Boost libraries
+LIB_PATH += -L"C:/dev/vcpkg/installed/x64-windows/lib"
+# Link against required Boost libraries
+# For graph algorithms
+# Dependency for Boost.Graph
+LIBS += -lboost_graph-vc143-mt-x64-1_88 -lboost_system-vc143-mt-x64-1_88
+# Preserve existing INET paths (DO NOT TOUCH THESE)
+# (OMNeT++ auto-includes INET_PROJ from the main Makefile)
